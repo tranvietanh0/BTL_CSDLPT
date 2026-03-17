@@ -7,10 +7,13 @@
   "scripts": {
     "start": "node src/server.js",
     "check": "node --check src/server.js && node --check src/app.js && node --check src/config/sites.js",
-    "test": "node --test"
+    "test": "node --test test/health.test.js",
+    "test:db": "node --test test/phase-02-db.test.js",
+    "test:all": "npm run test && npm run test:db"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
   },
   "devDependencies": {
     "supertest": "^7.1.1"

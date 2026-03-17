@@ -28,6 +28,9 @@ services:
       POSTGRES_PASSWORD: postgres
     volumes:
       - pgdata-hn:/var/lib/postgresql/data
+      - ./sql/init/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/init/02-seed-hn.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./sql:/workspace/sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d bank_hn"]
       interval: 5s
@@ -45,6 +48,9 @@ services:
       POSTGRES_PASSWORD: postgres
     volumes:
       - pgdata-dn:/var/lib/postgresql/data
+      - ./sql/init/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/init/03-seed-dn.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./sql:/workspace/sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d bank_dn"]
       interval: 5s
@@ -62,6 +68,9 @@ services:
       POSTGRES_PASSWORD: postgres
     volumes:
       - pgdata-hcm:/var/lib/postgresql/data
+      - ./sql/init/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/init/04-seed-hcm.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./sql:/workspace/sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d bank_hcm"]
       interval: 5s

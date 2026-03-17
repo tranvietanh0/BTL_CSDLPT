@@ -9,7 +9,7 @@ test('health endpoint returns phase foundation metadata', async () => {
   const response = await request(app).get('/api/health');
 
   assert.equal(response.statusCode, 200);
-  assert.equal(response.body.phase, 'phase-01-scope-kien-truc');
+  assert.equal(response.body.phase, 'phase-02-csdl-phan-tan');
   assert.equal(response.body.docker, true);
   assert.equal(response.body.siteCount, 3);
   assert.deepEqual(response.body.replicatedTables, replicatedTables);

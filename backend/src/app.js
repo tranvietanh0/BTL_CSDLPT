@@ -11,17 +11,17 @@ app.use(express.static(frontendDir));
 app.get('/api/health', (_req, res) => {
   res.json({
     project: 'he-thong-quan-ly-ngan-hang-phan-tan',
-    phase: 'phase-01-scope-kien-truc',
+    phase: 'phase-02-csdl-phan-tan',
     docker: true,
     siteCount: sites.length,
     sites,
     replicatedTables,
     fragmentedTables,
     implementationFocus: [
-      'Luoc do toan cuc',
-      'Quy tac phan manh va cap phat',
-      'Cau truc repo de vao Phase 02',
-      'UI shell dep hon muc demo co ban'
+      '3 site PostgreSQL voi schema va seed data that',
+      'FDW ket noi HN DN HCM',
+      '5 truy van phan tan co expected output',
+      'Constraint local enforce fragmentation theo site'
     ]
   });
 });
