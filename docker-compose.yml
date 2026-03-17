@@ -1,0 +1,74 @@
+services:
+  app:
+    image: node:24-alpine
+    working_dir: /app/backend
+    command: sh -c "npm install && npm start"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/app
+    environment:
+      PORT: 3000
+    depends_on:
+      postgres-hn:
+        condition: service_healthy
+      postgres-dn:
+        condition: service_healthy
+      postgres-hcm:
+        condition: service_healthy
+
+  postgres-hn:
+    image: postgres:16-alpine
+    container_name: bank-site-hn
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: bank_hn
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata-hn:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bank_hn"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-dn:
+    image: postgres:16-alpine
+    container_name: bank-site-dn
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_DB: bank_dn
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata-dn:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bank_dn"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-hcm:
+    image: postgres:16-alpine
+    container_name: bank-site-hcm
+    ports:
+      - "5435:5432"
+    environment:
+      POSTGRES_DB: bank_hcm
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata-hcm:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bank_hcm"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata-hn:
+  pgdata-dn:
+  pgdata-hcm:

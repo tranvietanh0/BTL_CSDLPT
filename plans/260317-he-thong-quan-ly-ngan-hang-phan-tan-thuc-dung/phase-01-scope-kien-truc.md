@@ -9,7 +9,8 @@
 ## Overview
 - Date: `2026-03-17`
 - Priority: `P0`
-- Status: `Planned`
+- Status: `Completed`
+- Completed at: `2026-03-17 22:39:26+07:00`
 
 ## Key Insights
 - Scope de dat diem cao nhat la `3 site that + phan manh ro rang + query lien site + 1 giao dich lien chi nhanh`.
@@ -47,10 +48,10 @@
 5. Chot tieu chi danh gia thanh cong va script demo bao ve.
 
 ## Todo list
-- [ ] Hoan thien global schema va ERD toi gian.
-- [ ] Chot scope nghiep vu khong vuot qua de bai.
-- [ ] Chot danh sach file/folder se tao.
-- [ ] Viet tai lieu kien truc ngan cho ca nhom bam theo.
+- [x] Hoan thien global schema va ERD toi gian.
+- [x] Chot scope nghiep vu khong vuot qua de bai.
+- [x] Chot danh sach file/folder se tao.
+- [x] Viet tai lieu kien truc ngan cho ca nhom bam theo.
 
 ## Success Criteria
 - Co 1 so do tong the de giai thich trong 2-3 phut.
@@ -65,5 +66,8 @@
 - Khong dua auth phuc tap vao scope; chi can input validation, secret qua `.env`, va khong commit mat khau that.
 - Global transaction id va audit log phai truy vet duoc de tranh thao tac mo ho khi demo.
 
+## Approval
+- Approved by user va dong phase vao: `2026-03-17 22:39:26+07:00`.
+
 ## Next steps
-- Sang Phase 02 de dung schema SQL, FDW, seed data, va scripts khoi tao 3 site.
+- Chuyen sang Phase 02 de dung schema SQL, FDW, seed data, va scripts khoi tao 3 site.
