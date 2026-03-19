@@ -12,5 +12,5 @@ for file in \
   sql/queries/q5-doi-soat-lien-site.sql
 do
   echo "===== ${file} ====="
-  MSYS_NO_PATHCONV=1 docker compose exec -T postgres-hn psql -U postgres -d bank_hn -f "/workspace/${file}"
+  cat "$ROOT_DIR/${file}" | docker exec -i bank-site-hn psql -U postgres -d bank_hn
 done

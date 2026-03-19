@@ -16,6 +16,16 @@ function runDocker(args) {
   });
 }
 
+function applySql(containerName, database, relativePath) {
+  const sql = fs.readFileSync(path.join(repoRoot, relativePath), 'utf8');
+  execFileSync('docker', ['exec', '-i', containerName, 'psql', '-U', 'postgres', '-d', database], {
+    cwd: repoRoot,
+    stdio: 'pipe',
+    encoding: 'utf8',
+    input: sql
+  });
+}
+
 async function waitForDb(database, port) {
   const deadline = Date.now() + 60000;
 
@@ -68,9 +78,9 @@ test.before(async () => {
   await waitForDb('bank_dn', 5434);
   await waitForDb('bank_hcm', 5435);
 
-  runDocker(['exec', '-T', 'postgres-hn', 'psql', '-U', 'postgres', '-d', 'bank_hn', '-f', '/workspace/sql/fdw/hn-fdw.sql']);
-  runDocker(['exec', '-T', 'postgres-dn', 'psql', '-U', 'postgres', '-d', 'bank_dn', '-f', '/workspace/sql/fdw/dn-fdw.sql']);
-  runDocker(['exec', '-T', 'postgres-hcm', 'psql', '-U', 'postgres', '-d', 'bank_hcm', '-f', '/workspace/sql/fdw/hcm-fdw.sql']);
+  applySql('bank-site-hn', 'bank_hn', 'sql/fdw/hn-fdw.sql');
+  applySql('bank-site-dn', 'bank_dn', 'sql/fdw/dn-fdw.sql');
+  applySql('bank-site-hcm', 'bank_hcm', 'sql/fdw/hcm-fdw.sql');
 });
 
 test.after(() => {

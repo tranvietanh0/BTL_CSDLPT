@@ -1,13 +1,18 @@
 const express = require('express');
 const path = require('path');
+const fs = require('node:fs');
 const { sites, replicatedTables, fragmentedTables } = require('./config/sites');
 const { pingSites } = require('./db/site-clients');
 const accountsRouter = require('./routes/accounts');
+const bankingRouter = require('./routes/banking');
 const reportsRouter = require('./routes/reports');
 const transfersRouter = require('./routes/transfers');
 
 const app = express();
-const frontendDir = path.resolve(__dirname, '../../frontend');
+const frontendDistDir = path.resolve(__dirname, '../../frontend/dist');
+const frontendDir = fs.existsSync(frontendDistDir)
+  ? frontendDistDir
+  : path.resolve(__dirname, '../../frontend');
 
 app.use(express.json());
 app.use(express.static(frontendDir));
@@ -34,6 +39,7 @@ app.get('/api/health', async (_req, res) => {
 });
 
 app.use('/api', accountsRouter);
+app.use('/api', bankingRouter);
 app.use('/api', reportsRouter);
 app.use('/api', transfersRouter);
 

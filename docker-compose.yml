@@ -1,8 +1,8 @@
 services:
   app:
     image: node:24-alpine
-    working_dir: /app/backend
-    command: sh -c "npm install && npm start"
+    working_dir: /app
+    command: sh -c "cd frontend && npm install && npm run build && cd ../backend && npm install && npm start"
     ports:
       - "3000:3000"
     volumes:

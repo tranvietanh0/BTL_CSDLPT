@@ -13,5 +13,5 @@ $files = @(
 
 foreach ($file in $files) {
   Write-Host "===== $file ====="
-  docker compose exec -T postgres-hn psql -U postgres -d bank_hn -f "/workspace/$file"
+  Get-Content (Join-Path $rootDir $file) -Raw | docker exec -i bank-site-hn psql -U postgres -d bank_hn
 }

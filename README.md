@@ -34,6 +34,7 @@ Lưu ý:
 - Các lệnh trong tài liệu này dùng cho **môi trường demo cục bộ**.
 - Tài khoản `postgres/postgres` chỉ dùng để trình diễn trên máy local, **không dùng cho môi trường thật**.
 - Nếu chạy backend local thì vẫn phải có 3 DB containers đang chạy sẵn.
+- Khi chạy `reset-db`, container app sẽ tự build frontend React trước khi khởi động để tránh lỗi thiếu `frontend/dist` trên máy mới.
 
 ### PowerShell
 
@@ -78,8 +79,13 @@ npm start
 
 - `GET /api/health`: trạng thái hệ thống và 3 site.
 - `GET /api/branches`: danh sách chi nhánh.
+- `GET /api/customers?site=hn|dn|hcm`: danh sách khách hàng theo site.
 - `GET /api/accounts?site=hn|dn|hcm`: danh sách tài khoản theo site.
+- `GET /api/transactions?site=hn|dn|hcm&accountNumber=...`: lịch sử giao dịch theo site/tài khoản.
 - `GET /api/reports/q1` ... `GET /api/reports/q5`: 5 truy vấn phân tán.
+- `POST /api/deposits`: gửi tiền.
+- `POST /api/withdrawals`: rút tiền.
+- `POST /api/local-transfers`: chuyển tiền cùng chi nhánh.
 - `POST /api/transfers`: chuyển tiền liên chi nhánh.
 - `GET /api/logs`: log giao dịch phân tán.
 
@@ -114,22 +120,11 @@ npm run test:all
 
 ## Tài liệu chính
 
-- `docs/global-schema.md`
-- `docs/fragmentation-allocation.md`
-- `docs/architecture.md`
-- `docs/design-guidelines.md`
-- `docs/api-phase-03.md`
-- `docs/queries.md`
-- `docs/demo-script.md`
-- `docs/runbook.md`
-- `docs/report-outline.md`
-- `docs/github-submission-checklist.md`
+- `docs/de-tai-1-ngan-hang-phan-tan-hoan-chinh.md` ← tài liệu tổng hợp chính, dùng để nộp/đọc/bảo vệ
 
 ## Xem thêm
 
-- `docs/runbook.md`: hướng dẫn vận hành và xử lý lỗi thường gặp.
-- `docs/demo-script.md`: kịch bản demo 5-7 phút trên lớp.
-- `docs/report-outline.md`: khung nội dung để viết báo cáo nộp bài.
+- Các file còn lại trong `docs/` là tài liệu bổ trợ, nhưng nếu cần đọc một file duy nhất thì dùng `docs/de-tai-1-ngan-hang-phan-tan-hoan-chinh.md`.
 
 ## Ghi chú quan trọng
 

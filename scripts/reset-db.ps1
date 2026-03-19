@@ -18,7 +18,8 @@ foreach ($service in $services) {
 
   do {
     Start-Sleep -Seconds 2
-    $containerId = (docker compose ps -q $service.Name).Trim()
+    $containerIdOutput = docker compose ps -q $service.Name
+    $containerId = if ($null -eq $containerIdOutput) { '' } else { "$containerIdOutput".Trim() }
 
     if (-not $containerId) {
       $status = ''

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ngan Hang Phan Tan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500;600;700&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Distributed Banking Coursework</p>
+          <h1>He thong quan ly ngan hang phan tan voi 3 site that</h1>
+          <p class="hero-text">
+            He thong hien co dashboard tong quan, truy van phan tan, transfer lien chi nhanh va bang log.
+            UI huong fintech sach, dang tin cay, du de demo va bao ve do an.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#dashboard">Xem dashboard</a>
+            <a class="secondary-action" href="#reports">Xem reports</a>
+          </div>
+        </div>
+        <div class="hero-metrics" id="hero-metrics">
+          <div class="metric-card">
+            <span class="metric-label">Trang thai</span>
+            <strong>Dang tai du lieu...</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="panel panel-wide" id="dashboard">
+          <div class="panel-header">
+            <p class="eyebrow">Dashboard</p>
+            <h2>Tong quan he thong demo</h2>
+          </div>
+          <div class="dashboard-grid" id="dashboard-grid"></div>
+        </section>
+
+        <section class="panel panel-wide" id="overview">
+          <div class="panel-header">
+            <p class="eyebrow">Kien truc tong the</p>
+            <h2>App coordinator + 3 PostgreSQL site + FDW</h2>
+          </div>
+          <div class="architecture-flow">
+            <article class="flow-card accent-card">
+              <span class="flow-kicker">Coordinator</span>
+              <h3>Node.js + Express</h3>
+              <p>Phase 03 da co aggregate report, account API va transfer coordinator de demo giao dich lien chi nhanh.</p>
+            </article>
+            <article class="flow-card">
+              <span class="flow-kicker">Site 01</span>
+              <h3>HN</h3>
+              <p>Home-site mien Bac. Quan ly khach hang, tai khoan, giao dich khoi tao tai Ha Noi.</p>
+            </article>
+            <article class="flow-card">
+              <span class="flow-kicker">Site 02</span>
+              <h3>DN</h3>
+              <p>Home-site mien Trung. Dung FDW de phuc vu join va union lien site.</p>
+            </article>
+            <article class="flow-card">
+              <span class="flow-kicker">Site 03</span>
+              <h3>HCM</h3>
+              <p>Home-site mien Nam. Da co schema, seed data, FDW va query lien site de tong hop toan he thong.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" id="schema">
+          <div class="panel-header">
+            <p class="eyebrow">Global schema</p>
+            <h2>Thuc the cot loi</h2>
+          </div>
+          <ul class="feature-list">
+            <li><strong>ChiNhanh</strong><span>Replica day du tai moi site</span></li>
+            <li><strong>KhachHang</strong><span>Phan manh ngang theo chi nhanh quan ly</span></li>
+            <li><strong>TaiKhoan</strong><span>Phan manh ngang theo chi nhanh mo tai khoan</span></li>
+            <li><strong>GiaoDich</strong><span>Phan manh ngang theo site khoi tao giao dich</span></li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <p class="eyebrow">Demo scope</p>
+            <h2>Nghiep vu bat buoc</h2>
+          </div>
+          <div class="task-stack">
+            <div class="task-row"><span>01</span><p>Tra cuu chi nhanh, tai khoan, so du va trang thai site ngay tren dashboard</p></div>
+            <div class="task-row"><span>02</span><p>5 truy van phan tan da boc thanh API report va hien ngay tren giao dien</p></div>
+            <div class="task-row"><span>03</span><p>Transfer lien chi nhanh co log INIT -> PREPARED -> COMMITTED/ABORTED</p></div>
+            <div class="task-row"><span>04</span><p>Bang log tong hop de theo doi rollback, prepare va recovery flow</p></div>
+          </div>
+        </section>
+
+        <section class="panel panel-wide" id="reports">
+          <div class="panel-header">
+            <p class="eyebrow">Distributed reports</p>
+            <h2>5 truy van phan tan</h2>
+          </div>
+          <div class="report-actions" id="report-actions"></div>
+          <div class="report-table-shell">
+            <table class="report-table" id="report-table">
+              <thead id="report-head"></thead>
+              <tbody id="report-body"></tbody>
+            </table>
+            <div class="empty-state" id="report-empty">Chon 1 truy van de xem ket qua.</div>
+          </div>
+        </section>
+
+        <section class="panel" id="accounts-panel">
+          <div class="panel-header">
+            <p class="eyebrow">Theo site</p>
+            <h2>Danh sach tai khoan</h2>
+          </div>
+          <div class="site-switcher" id="site-switcher"></div>
+          <div class="account-list" id="account-list"></div>
+        </section>
+
+        <section class="panel" id="transfer-panel">
+          <div class="panel-header">
+            <p class="eyebrow">Inter-branch transfer</p>
+            <h2>Form chuyen tien lien chi nhanh</h2>
+          </div>
+          <form class="transfer-form" id="transfer-form">
+            <label>
+              Site nguon
+              <select name="sourceSite" id="source-site"></select>
+            </label>
+            <label>
+              Tai khoan nguon
+              <input name="sourceAccount" placeholder="100000001" required />
+            </label>
+            <label>
+              Site dich
+              <select name="destinationSite" id="destination-site"></select>
+            </label>
+            <label>
+              Tai khoan dich
+              <input name="destinationAccount" placeholder="200000001" required />
+            </label>
+            <label>
+              So tien
+              <input name="amount" type="number" min="1000" step="1000" required />
+            </label>
+            <label>
+              Noi dung
+              <input name="description" placeholder="Demo transfer" />
+            </label>
+            <button class="primary-action transfer-submit" type="submit">Thuc hien transfer</button>
+          </form>
+          <p class="form-feedback" id="transfer-feedback" role="alert"></p>
+        </section>
+
+        <section class="panel panel-wide" id="logs-panel">
+          <div class="panel-header">
+            <p class="eyebrow">Distributed log</p>
+            <h2>Nhat ky giao dich lien chi nhanh</h2>
+          </div>
+          <div class="log-grid" id="log-grid"></div>
+        </section>
+
+        <section class="panel panel-sites">
+          <div class="panel-header">
+            <p class="eyebrow">Site ownership</p>
+            <h2>3 site du kien</h2>
+          </div>
+          <div class="site-grid" id="site-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
