@@ -6,16 +6,30 @@ Set-Location $rootDir
 docker compose down -v --remove-orphans
 docker compose up -d postgres-hn postgres-dn postgres-hcm
 
-$services = @('hn', 'dn', 'hcm')
+$services = @(
+  @{ Name = 'postgres-hn'; Database = 'bank_hn' },
+  @{ Name = 'postgres-dn'; Database = 'bank_dn' },
+  @{ Name = 'postgres-hcm'; Database = 'bank_hcm' }
+)
 
 foreach ($service in $services) {
-  $container = "bank-site-$service"
-  Write-Host "Cho $container healthy..."
+  Write-Host "Cho $($service.Name) healthy..."
+  $deadline = (Get-Date).AddMinutes(2)
 
   do {
     Start-Sleep -Seconds 2
-    $status = docker inspect -f '{{.State.Health.Status}}' $container
-  } while ($status.Trim() -ne 'healthy')
+    $containerId = (docker compose ps -q $service.Name).Trim()
+
+    if (-not $containerId) {
+      $status = ''
+    } else {
+      $status = (docker inspect -f '{{.State.Health.Status}}' $containerId).Trim()
+    }
+
+    if ((Get-Date) -gt $deadline) {
+      throw "Hết thời gian chờ $($service.Name) healthy. Hãy kiểm tra 'docker compose logs $($service.Name)'."
+    }
+  } while ($status -ne 'healthy')
 }
 
 powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'apply-fdw.ps1')

@@ -8,7 +8,8 @@
 ## Overview
 - Date: `2026-03-17`
 - Priority: `P0`
-- Status: `Planned`
+- Status: `Completed`
+- Completed at: `2026-03-18 18:34:35+07:00`
 
 ## Key Insights
 - Web app chi can lam vai tro demo: nhap lieu nhanh, xem ket qua query, xem log giao dich.
@@ -52,11 +53,11 @@
 5. Viet script demo 3 tinh huong: thanh cong, abort, doi soat/log sau loi.
 
 ## Todo list
-- [ ] Tao API cho 5 query phan tan.
-- [ ] Tao API chuyen tien lien chi nhanh.
-- [ ] Tao bang/log giao dich toan cuc.
-- [ ] Tao man hinh demo toi gian.
-- [ ] Tao kich ban demo deadlock/lock order/retry o muc co ban.
+- [x] Tao API cho 5 query phan tan.
+- [x] Tao API chuyen tien lien chi nhanh.
+- [x] Tao bang/log giao dich toan cuc.
+- [x] Tao man hinh demo toi gian.
+- [x] Tao kich ban demo deadlock/lock order/retry o muc co ban.
 
 ## Success Criteria
 - Co 1 demo end-to-end chay tu giao dien.
@@ -72,6 +73,9 @@
 - Validate so tien, tai khoan nguon/dich, idempotency key neu co.
 - Khong expose stack trace/secret len UI.
 - Dung parameterized queries, tranh SQL injection o cac API tra cuu va transfer.
+
+## Approval
+- Approved by user va dong phase vao: `2026-03-18 18:34:35+07:00`.
 
 ## Next steps
 - Chuyen sang Phase 04 de viet README, bao cao, slide/demo checklist va chot repo nop bai.

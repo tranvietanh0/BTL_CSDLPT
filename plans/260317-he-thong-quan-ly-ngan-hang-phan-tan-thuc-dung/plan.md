@@ -9,12 +9,12 @@
 | Phase | Ten phase | Status | Progress | File |
 |---|---|---:|---:|---|
 | 01 | Scope + kien truc tong the | Completed | 100% | [phase-01-scope-kien-truc.md](./phase-01-scope-kien-truc.md) |
-| 02 | CSDL phan tan + du lieu mau | Planned | 0% | [phase-02-csdl-phan-tan.md](./phase-02-csdl-phan-tan.md) |
-| 03 | Backend, frontend, demo giao dich | Planned | 0% | [phase-03-ung-dung-va-demo.md](./phase-03-ung-dung-va-demo.md) |
-| 04 | Bao cao, huong dan chay, dong goi nop bai | Planned | 0% | [phase-04-bao-cao-va-ban-giao.md](./phase-04-bao-cao-va-ban-giao.md) |
+| 02 | CSDL phan tan + du lieu mau | Completed | 100% | [phase-02-csdl-phan-tan.md](./phase-02-csdl-phan-tan.md) |
+| 03 | Backend, frontend, demo giao dich | Completed | 100% | [phase-03-ung-dung-va-demo.md](./phase-03-ung-dung-va-demo.md) |
+| 04 | Bao cao, huong dan chay, dong goi nop bai | Completed | 100% | [phase-04-bao-cao-va-ban-giao.md](./phase-04-bao-cao-va-ban-giao.md) |
 
-- Overall progress: `25%` (1/4 phase completed)
-- Last status update: `2026-03-17 22:39:26+07:00` - Phase 01 duoc user approve va chuyen sang `Completed`.
+- Overall progress: `100%` (4/4 phase completed)
+- Last status update: `2026-03-19 12:13:04+07:00` - Phase 04 duoc user approve, chuyen sang `Completed`; toan bo plan da hoan thanh.
 
 ## Checklist coverage
 | Hang muc de bai | Cach dap ung |

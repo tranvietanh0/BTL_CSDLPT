@@ -8,7 +8,8 @@
 ## Overview
 - Date: `2026-03-17`
 - Priority: `P0`
-- Status: `Planned`
+- Status: `Completed`
+- Completed at: `2026-03-18 16:17:05+07:00`
 
 ## Key Insights
 - Diem mon hoc nam o phan minh hoa fragmentation, allocation, replication va query lien site that.
@@ -56,11 +57,11 @@
 5. Viet tai lieu giai thich phan manh, cap phat, va replica cho bao cao.
 
 ## Todo list
-- [ ] Tao scripts init va seed cho 3 site.
-- [ ] Tao scripts FDW cho tung site.
-- [ ] Chot 5 query phan tan kem output mong doi.
-- [ ] Tao script reset/deploy de demo nhanh.
-- [ ] Soan bang mo ta fragmentation/allocation trong docs.
+- [x] Tao scripts init va seed cho 3 site.
+- [x] Tao scripts FDW cho tung site.
+- [x] Chot 5 query phan tan kem output mong doi.
+- [x] Tao script reset/deploy de demo nhanh.
+- [x] Soan bang mo ta fragmentation/allocation trong docs.
 
 ## Success Criteria
 - `docker compose up` tao duoc 3 site on dinh.
@@ -77,4 +78,5 @@
 - Seed data dung du lieu gia lap, khong dung thong tin that.
 
 ## Next steps
+- Phase nay da duoc user approve luc `2026-03-18 16:17:05+07:00`.
 - Chuyen sang Phase 03 de boc 5 query va flow chuyen tien vao backend/frontend demo.

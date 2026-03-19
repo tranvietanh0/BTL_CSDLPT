@@ -137,8 +137,14 @@ h2 {
 }
 
 .hero-actions a:hover,
-.hero-actions a:focus-visible {
+.hero-actions a:focus-visible,
+.report-button:focus-visible,
+.transfer-form input:focus-visible,
+.transfer-form select:focus-visible,
+.transfer-submit:focus-visible {
   transform: translateY(-1px);
+  outline: 2px solid rgba(15, 95, 148, 0.35);
+  outline-offset: 3px;
 }
 
 .primary-action {
@@ -155,7 +161,10 @@ h2 {
 
 .hero-metrics,
 .site-grid,
-.architecture-flow {
+.architecture-flow,
+.dashboard-grid,
+.log-grid,
+.account-list {
   display: grid;
   gap: 16px;
 }
@@ -303,10 +312,148 @@ h2 {
   font-weight: 600;
 }
 
+.dashboard-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.dashboard-card,
+.account-card,
+.log-card,
+.report-table-shell,
+.report-button,
+.site-button,
+.transfer-form label {
+  background: var(--surface-strong);
+}
+
+.dashboard-value {
+  font-size: 1.8rem;
+  line-height: 1.1;
+}
+
+.dashboard-detail,
+.form-feedback,
+.account-card p,
+.log-card p,
+.empty-state {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.report-actions,
+.site-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.report-button {
+  border: 1px solid rgba(15, 95, 148, 0.14);
+  border-radius: 999px;
+  min-height: 42px;
+  padding: 0 16px;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.report-table-shell {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.report-table th,
+.report-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.report-table th {
+  background: rgba(15, 118, 110, 0.06);
+}
+
+.empty-state {
+  padding: 18px;
+}
+
+.account-list,
+.log-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.account-card,
+.log-card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.account-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.transfer-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.transfer-form label {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.transfer-form input,
+.transfer-form select {
+  width: 100%;
+  border: 1px solid rgba(16, 35, 31, 0.12);
+  border-radius: 12px;
+  min-height: 42px;
+  padding: 0 12px;
+  font: inherit;
+}
+
+.transfer-submit {
+  border: none;
+  cursor: pointer;
+}
+
+.log-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.status-committed { background: rgba(15, 118, 110, 0.12); color: var(--teal); }
+.status-prepared { background: rgba(15, 95, 148, 0.12); color: var(--blue); }
+.status-aborted { background: rgba(153, 27, 27, 0.12); color: #991b1b; }
+.status-init { background: rgba(184, 135, 70, 0.12); color: var(--gold); }
+
 @media (max-width: 980px) {
   .hero-card,
   .architecture-flow,
-  .site-grid {
+  .site-grid,
+  .dashboard-grid,
+  .account-list,
+  .log-grid,
+  .transfer-form {
     grid-template-columns: 1fr;
   }
 
@@ -329,6 +476,10 @@ h2 {
 
   .task-row {
     grid-template-columns: 1fr;
+  }
+
+  .account-header {
+    flex-direction: column;
   }
 
   .task-row span {

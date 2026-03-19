@@ -6,10 +6,11 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "check": "node --check src/server.js && node --check src/app.js && node --check src/config/sites.js",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/config/sites.js && node --check src/db/site-clients.js && node --check src/services/distributed-query-service.js && node --check src/services/transaction-log-service.js && node --check src/services/transfer-coordinator.js && node --check src/routes/accounts.js && node --check src/routes/reports.js && node --check src/routes/transfers.js",
     "test": "node --test test/health.test.js",
     "test:db": "node --test test/phase-02-db.test.js",
-    "test:all": "npm run test && npm run test:db"
+    "test:phase3": "node --test test/phase-03-api.test.js",
+    "test:all": "npm run test && npm run test:db && npm run test:phase3"
   },
   "dependencies": {
     "express": "^5.1.0",

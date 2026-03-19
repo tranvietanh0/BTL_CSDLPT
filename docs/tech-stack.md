@@ -1,48 +1,28 @@
-# Tech Stack De Xuat
+# Tech stack đã chọn
 
-## Lua chon da chot
+## Stack chính
 
-- Kien truc: `3 site that bang Docker + PostgreSQL`
-- Ung dung: `web app don gian`
-- Huong trien khai: `phan tan that o tang CSDL`, `2PC mo phong o tang ung dung`
+- Database: `PostgreSQL 16`
+- Phân tán truy vấn: `postgres_fdw`
+- Hạ tầng mô phỏng: `Docker Compose`
+- Backend: `Node.js + Express`
+- Frontend: `HTML + CSS + JavaScript`
+- Kiểm thử: `node:test`, `supertest`, `pg`
 
-## Thanh phan chinh
+## Vì sao chọn stack này
 
-### 1. Database
-- `PostgreSQL 16+`
-- `postgres_fdw` de truy van lien site
-- 3 database instance tuong ung 3 chi nhanh: `hn`, `dn`, `hcm`
+- Dễ dựng 3 site thật để bám đúng đề bài.
+- PostgreSQL có `postgres_fdw`, phù hợp để minh họa truy vấn phân tán.
+- Node.js đủ nhẹ để làm API và coordinator cho giao dịch liên chi nhánh.
+- Frontend tĩnh giúp tiết kiệm thời gian, tập trung vào phần học thuật.
 
-### 2. Ha tang mo phong
-- `Docker`
-- `Docker Compose`
+## Những gì cố tình không làm
 
-### 3. Backend
-- `Node.js`
-- `Express.js`
-- `pg` de ket noi PostgreSQL
+- Không làm microservices.
+- Không làm auth.
+- Không làm message broker.
+- Không làm CI/CD phức tạp.
 
-### 4. Frontend
-- `HTML/CSS/JavaScript` hoac giao dien server-rendered don gian
-- Muc tieu: de demo, de thao tac, khong uu tien UI phuc tap
+## Kết luận
 
-## Vi sao chon stack nay
-
-- Dung sat yeu cau de bai: toi thieu 3 site, truy van phan tan, giao dich lien chi nhanh.
-- PostgreSQL ho tro `postgres_fdw`, de minh hoa truy van du lieu nam o site khac.
-- Docker giup dong goi moi truong chay, de nop va demo tren may khac.
-- Web app don gian giu scope vua du, tap trung vao CSDL phan tan thay vi mat thoi gian vao UI.
-- 2PC se duoc mo phong o tang ung dung de de kiem soat va de giai thich khi bao ve.
-
-## Pham vi ky thuat du kien
-
-- `ChiNhanh`: nhan ban tai moi site
-- `KhachHang`, `TaiKhoan`, `GiaoDich`: phan manh ngang theo chi nhanh
-- Co it nhat 1 giao dich chuyen tien lien chi nhanh co `prepare`, `commit`, `rollback`
-- Co it nhat 5 truy van phan tan tren toan he thong
-- Co kich ban loi site/network o muc demo
-
-## Khong chon
-
-- `MySQL + XA`: hoc thuat tot o phan XA, nhung tang do kho cau hinh va rui ro deadline.
-- `1 backend + 1 DB`: nhanh hon, nhung khong du thuyet phuc neu can lam dung chat CSDL phan tan.
+Đây là stack thực dụng, vừa đủ mạnh để đạt yêu cầu môn học, vừa đủ gọn để triển khai và demo trong thời gian sinh viên.

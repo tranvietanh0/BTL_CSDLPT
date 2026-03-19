@@ -1,95 +1,85 @@
-# Architecture
+# Kiến trúc hệ thống
 
-## Muc tieu kien truc
+## Mục tiêu kiến trúc
 
-- Dap ung dung checklist de bai, khong them thanh phan phu.
-- Co 3 site that bang Docker de minh hoa CSDL phan tan ro rang.
-- Co web app dep hon muc demo co ban, nhung UI van phuc vu bai toan hoc thuat.
+- Bám đúng checklist của đề bài.
+- Có 3 site thật để minh họa hệ CSDL phân tán.
+- Có giao diện đủ đẹp để demo, nhưng không làm loãng trọng tâm học thuật.
 
-## Thanh phan he thong
+## Thành phần chính
 
 ### 1. Frontend
-- Static web UI duoc backend serve.
-- Phase 01 moi dung de xem tong quan site va huong kien truc UI.
-- Phase 02-03 se them man hinh query phan tan, transfer va log giao dich.
+
+- Web UI tĩnh được backend serve.
+- Dùng để:
+  - xem dashboard,
+  - xem 5 truy vấn phân tán,
+  - xem tài khoản theo site,
+  - thực hiện chuyển tiền liên chi nhánh,
+  - xem log giao dịch phân tán.
 
 ### 2. Backend coordinator
-- `Node.js + Express`
-- Giu config 3 site va route API shell o Phase 01.
-- Phase 02-03 se them tong hop report, ket noi site that va dieu phoi transfer lien chi nhanh.
-- Phase 01 moi dung shell va health endpoint; query phan tan, seed data va transfer lien chi nhanh se vao Phase 02-03.
+
+- Dùng `Node.js + Express`.
+- Là đầu mối gọi truy vấn, điều phối chuyển tiền và trả dữ liệu cho frontend.
+- Không tách microservice để tránh quá scope.
 
 ### 3. Database sites
-- `PostgreSQL` cho `HN`, `DN`, `HCM`
-- Moi site co schema giong nhau, chi chua fragment cua minh va bang `ChiNhanh` duoc replicate.
-- `postgres_fdw` du kien duoc cau hinh o Phase 02 de doc du lieu remote phuc vu query phan tan.
 
-## Luong du lieu cap cao
+- Có 3 PostgreSQL site:
+  - `HN`
+  - `ĐN`
+  - `HCM`
+- Mỗi site có schema giống nhau nhưng dữ liệu nghiệp vụ được phân mảnh theo site.
+- `postgres_fdw` cho phép mỗi site đọc dữ liệu từ 2 site còn lại.
+
+## Luồng dữ liệu mức cao
 
 ```text
-Browser
-  -> Express app / API
-      -> HN Postgres
-      -> DN Postgres
-      -> HCM Postgres
-
-Distributed query: API -> local site / FDW -> aggregate -> UI
-Inter-branch transfer: API -> coordinator log -> prepare both sites -> commit or abort
+Trình duyệt
+  -> Express API
+      -> HN PostgreSQL
+      -> ĐN PostgreSQL
+      -> HCM PostgreSQL
 ```
 
-Hai flow tren la muc tieu cua Phase 02-03; Phase 01 chi khoa scope va tao shell cho he thong.
+### Truy vấn phân tán
+
+- Backend gọi query từ site HN.
+- Site HN dùng FDW đọc dữ liệu remote từ ĐN và HCM.
+- Kết quả được gom lại rồi trả về UI.
+
+### Giao dịch liên chi nhánh
+
+- Backend tạo `global_txn_id`.
+- Khóa tài khoản nguồn và tài khoản đích.
+- Ghi log `INIT`.
+- Tạo record `PENDING` ở hai site.
+- Chuyển sang `PREPARED`.
+- Commit site đích, sau đó commit site nguồn.
+- Cuối cùng ghi log `COMMITTED` hoặc `ABORTED`.
 
 ## Data ownership
 
-- `ChiNhanh`: replicate tai ca 3 site
-- `KhachHang`: home-site theo chi nhanh quan ly
-- `TaiKhoan`: home-site theo chi nhanh mo tai khoan
-- `GiaoDich`: dat tai site khoi tao, co them metadata `SiteNguon`, `SiteDich`
-- `NhatKyGiaoDichPhanTan`: dat cung app/coordinator database o phase sau de de phuc hoi va truy vet
+- `chi_nhanh`: nhân bản ở cả 3 site.
+- `khach_hang`: nằm ở site chi nhánh quản lý.
+- `tai_khoan`: nằm ở site chi nhánh mở tài khoản.
+- `giao_dich`: nằm ở site khởi tạo giao dịch.
+- `nhat_ky_giao_dich_phan_tan`: hiện tại đặt ở source/coordinator site, sau đó gom qua FDW để hiển thị toàn hệ thống.
 
-## Scope nghiep vu da khoa
+## Artifact chính theo codebase
 
-- Quan ly chi nhanh
-- Quan ly khach hang
-- Quan ly tai khoan
-- Gui tien, rut tien
-- Chuyen tien cung chi nhanh
-- Chuyen tien khac chi nhanh
-- Tra cuu so du
-- Tra cuu lich su giao dich
-- Thong ke toan he thong
+- `backend/src/config/sites.js`: mô tả 3 site.
+- `backend/src/db/site-clients.js`: tạo pool kết nối DB.
+- `backend/src/services/distributed-query-service.js`: bọc 5 truy vấn phân tán.
+- `backend/src/services/transaction-log-service.js`: gom log từ nhiều site.
+- `backend/src/services/transfer-coordinator.js`: điều phối giao dịch liên chi nhánh.
+- `frontend/app.js`: render dashboard, report, account explorer, transfer form, log.
+- `docker-compose.yml`: dựng 3 PostgreSQL site và app.
 
-## Repo skeleton sau Phase 01
+## Trade-off đã chốt
 
-```text
-backend/
-  src/
-    app.js
-    server.js
-    config/sites.js
-  test/
-frontend/
-  index.html
-  app.js
-  styles.css
-docs/
-  architecture.md
-  design-guidelines.md
-  global-schema.md
-plans/
-```
-
-## Phase 01 artifacts
-
-- `backend/src/config/sites.js`: site metadata cho Ha Noi, Da Nang, HCM, plus danh sach `replicatedTables` va `fragmentedTables` ma health API dong goi cho frontend.
-- `backend/src/app.js`: express coordinator serve static frontend, expose `/api/health` tra ve phase `phase-01-scope-kien-truc`, docker flag va implementationFocus de document lai tien do.
-- `frontend/app.js`: fetch `/api/health`, khai thac `sites` va table list de hien thi statistic, va bao gom fallback loi voi `role="alert"`.
-- `frontend/styles.css`: tokens, gradients, typography tu design-guidelines, narrative motion/contrast, layout grid 12 cot va responsive.
-- `docker-compose.yml`: image `node:24-alpine` cho coordinator, 3 `postgres:16-alpine` site tren port 5433/5434/5435 voi healthcheck `pg_isready`.
-
-## Trade-off da chot
-
-- Khong microservices: app duy nhat la du cho do an.
-- Khong auth phuc tap: tranh loang muc tieu.
-- UI dep co chu dich, nhung khong can dashboard enterprise day du.
-- 2PC native xuyen FDW khong theo; coordinator app-level trung thuc va de demo hon.
+- Không dùng auth.
+- Không dùng queue, websocket, caching, CI/CD.
+- Không over-claim là 2PC native hoàn chỉnh.
+- Chọn giải pháp vừa đủ để đúng tinh thần môn học, dễ hiểu, dễ demo.

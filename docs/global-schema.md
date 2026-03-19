@@ -1,120 +1,92 @@
-# Global Schema
+# Lược đồ toàn cục
 
-## Muc tieu
+## Mục tiêu
 
-- Co 1 luoc do toan cuc de giai thich trong bao cao va tu do suy ra phan manh, cap phat, truy van phan tan.
-- Giu schema vua du cho de tai, khong nhan them bang phu khong tang gia tri hoc thuat.
+Lược đồ toàn cục mô tả toàn bộ các thực thể chính của hệ thống ngân hàng phân tán trước khi ánh xạ chúng xuống từng site cụ thể.
 
-## Thuc the chinh
+## Các bảng chính
 
-### 1. ChiNhanh
-- `MaChiNhanh` PK
-- `TenChiNhanh`
-- `ThanhPho`
-- `KhuVuc`
-- `DiaChi`
-- `TrangThai`
+### 1. `chi_nhanh`
 
-### 2. KhachHang
-- `MaKhachHang` PK
-- `MaChiNhanhQuanLy` FK -> `ChiNhanh.MaChiNhanh`
-- `HoTen`
-- `NgaySinh`
-- `CCCD`
-- `SoDienThoai`
-- `Email`
-- `DiaChi`
-- `NgayTao`
-- `TrangThai`
+- `ma_chi_nhanh`
+- `ten_chi_nhanh`
+- `thanh_pho`
+- `khu_vuc`
+- `dia_chi`
+- `trang_thai`
 
-### 3. TaiKhoan
-- `SoTaiKhoan` PK
-- `MaKhachHang` FK -> `KhachHang.MaKhachHang`
-- `MaChiNhanhMo` FK -> `ChiNhanh.MaChiNhanh`
-- `LoaiTaiKhoan`
-- `SoDu`
-- `NgayMo`
-- `TrangThai`
+### 2. `khach_hang`
 
-### 4. GiaoDich
-- `MaGiaoDich` PK
-- `SoTaiKhoanNguon` FK logic -> `TaiKhoan.SoTaiKhoan`
-- `SoTaiKhoanDich` FK logic -> `TaiKhoan.SoTaiKhoan`, nullable voi gui/rut
-- `LoaiGiaoDich`
-- `SoTien`
-- `SiteKhoiTao`
-- `SiteNguon`
-- `SiteDich`
-- `ThoiGianGiaoDich`
-- `NoiDung`
-- `TrangThai`
+- `ma_khach_hang`
+- `ma_chi_nhanh_quan_ly`
+- `ho_ten`
+- `ngay_sinh`
+- `cccd`
+- `so_dien_thoai`
+- `email`
+- `dia_chi`
+- `ngay_tao`
+- `trang_thai`
 
-### 5. NhatKyGiaoDichPhanTan
-- `GlobalTxnId` PK
-- `LoaiNghiepVu`
-- `SiteDieuPhoi`
-- `SiteNguon`
-- `SiteDich`
-- `TrangThaiToanCuc`
-- `BuocHienTai`
-- `LoiCuoi`
-- `ThoiGianTao`
-- `ThoiGianCapNhat`
+### 3. `tai_khoan`
 
-## Quan he logic
+- `so_tai_khoan`
+- `ma_khach_hang`
+- `ma_chi_nhanh_mo`
+- `loai_tai_khoan`
+- `so_du`
+- `ngay_mo`
+- `trang_thai`
 
-- `ChiNhanh 1 - n KhachHang`
-- `ChiNhanh 1 - n TaiKhoan`
-- `KhachHang 1 - n TaiKhoan`
-- `TaiKhoan 1 - n GiaoDich` voi vai tro nguon hoac dich
-- `NhatKyGiaoDichPhanTan` theo doi transfer lien chi nhanh va phuc hoi
+### 4. `giao_dich`
 
-## ERD toi gian
+- `ma_giao_dich`
+- `global_txn_id`
+- `so_tai_khoan_nguon`
+- `so_tai_khoan_dich`
+- `loai_giao_dich`
+- `so_tien`
+- `site_khoi_tao`
+- `site_nguon`
+- `site_dich`
+- `thoi_gian_giao_dich`
+- `noi_dung`
+- `trang_thai`
 
-```text
-ChiNhanh
-  |
-  +--< KhachHang
-  |      |
-  |      +--< TaiKhoan >--< GiaoDich >-- TaiKhoan
-  |
-  +--< TaiKhoan
+### 5. `nhat_ky_giao_dich_phan_tan`
 
-NhatKyGiaoDichPhanTan
-  |
-  +-- theo doi GiaoDich lien chi nhanh bang GlobalTxnId
-```
+- `global_txn_id`
+- `loai_nghiep_vu`
+- `site_dieu_phoi`
+- `site_nguon`
+- `site_dich`
+- `trang_thai_toan_cuc`
+- `buoc_hien_tai`
+- `loi_cuoi`
+- `thoi_gian_tao`
+- `thoi_gian_cap_nhat`
 
-## Phan manh va cap phat
+## Quan hệ logic
 
-### Bang replicate
-- `ChiNhanh`: sao chep day du tren `HN`, `DN`, `HCM`
+- `chi_nhanh` 1 - n `khach_hang`
+- `chi_nhanh` 1 - n `tai_khoan`
+- `khach_hang` 1 - n `tai_khoan`
+- `tai_khoan` tham gia vào `giao_dich` với vai trò nguồn hoặc đích
+- `nhat_ky_giao_dich_phan_tan` theo dõi transaction liên site
 
-### Bang phan manh ngang
-- `KhachHang`: theo `MaChiNhanhQuanLy`
-- `TaiKhoan`: theo `MaChiNhanhMo`
-- `GiaoDich`: theo `SiteKhoiTao`
-- `NhatKyGiaoDichPhanTan`: dat cung app/coordinator database trong phase sau
+## Ánh xạ sang site
 
-## Mapping site ownership
+- `chi_nhanh`: nhân bản ở cả 3 site.
+- `khach_hang`: phân mảnh theo chi nhánh quản lý.
+- `tai_khoan`: phân mảnh theo chi nhánh mở tài khoản.
+- `giao_dich`: phân mảnh theo site khởi tạo.
+- `nhat_ky_giao_dich_phan_tan`: ghi tại source/coordinator site.
 
-| Site | Nhan phan manh chinh | Vai tro |
-|---|---|---|
-| `HN` | Khach hang/tai khoan/giao dich mien Bac | Home site Bac |
-| `DN` | Khach hang/tai khoan/giao dich mien Trung | Home site Trung |
-| `HCM` | Khach hang/tai khoan/giao dich mien Nam | Home site Nam |
+## Tài liệu SQL liên quan
 
-## 5 truy van phan tan da chot
-
-1. Tong so du theo chi nhanh toan he thong
-2. Khach hang co giao dich phat sinh khac home-site
-3. Top 10 tai khoan co tan suat giao dich cao nhat trong thang
-4. Giao dich lien chi nhanh vuot nguong canh bao
-5. Doi soat giao dich chuyen tien lien site theo `GlobalTxnId`
-
-## 1 giao dich phan tan da chot
-
-- Transfer lien chi nhanh: `INIT -> PREPARED -> COMMITTED/ABORTED`
-- Khoa 2 tai khoan theo thu tu co dinh
-- Co log de phuc hoi va giai thich rollback
-- `NhatKyGiaoDichPhanTan` du kien dat cung app/coordinator database de tranh phan tan them metadata khong can thiet trong giai doan dau
+- Schema: `sql/init/01-schema.sql`
+- Seed HN: `sql/init/02-seed-hn.sql`
+- Seed ĐN: `sql/init/03-seed-dn.sql`
+- Seed HCM: `sql/init/04-seed-hcm.sql`
+- FDW: `sql/fdw/*.sql`
+- Truy vấn: `sql/queries/q1...q5.sql`

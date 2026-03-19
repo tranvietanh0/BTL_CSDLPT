@@ -9,6 +9,12 @@ services:
       - ./:/app
     environment:
       PORT: 3000
+      HN_DB_HOST: postgres-hn
+      DN_DB_HOST: postgres-dn
+      HCM_DB_HOST: postgres-hcm
+      HN_DB_PORT: 5432
+      DN_DB_PORT: 5432
+      HCM_DB_PORT: 5432
     depends_on:
       postgres-hn:
         condition: service_healthy

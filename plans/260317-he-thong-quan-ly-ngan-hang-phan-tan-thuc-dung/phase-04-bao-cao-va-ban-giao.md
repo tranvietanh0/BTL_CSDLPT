@@ -9,7 +9,8 @@
 ## Overview
 - Date: `2026-03-17`
 - Priority: `P1`
-- Status: `Planned`
+- Status: `DONE`
+- Completed at: `2026-03-19 12:13:04+07:00`
 
 ## Key Insights
 - Do an sinh vien thuong mat diem o phan trinh bay va ban giao, khong phai vi thieu cong nghe.
@@ -46,11 +47,11 @@
 5. Soat lai toan bo checklist de bai truoc khi nop.
 
 ## Todo list
-- [ ] Viet README va runbook.
-- [ ] Viet tai lieu kien truc va queries.
-- [ ] Tao demo script 5-7 phut.
-- [ ] Tao checklist nop bai GitHub.
-- [ ] Soat secrets, file thua, log tam.
+- [x] Viet README va runbook.
+- [x] Viet tai lieu kien truc va queries.
+- [x] Tao demo script 5-7 phut.
+- [x] Tao checklist nop bai GitHub.
+- [x] Soat secrets, file thua, log tam.
 
 ## Success Criteria
 - Nguoi khac clone repo va chay duoc theo README.
@@ -66,4 +67,4 @@
 - Neu quay demo, can an thong tin nhay cam trong terminal/env.
 
 ## Next steps
-- Bat dau implement theo thu tu Phase 02 -> Phase 03 -> Phase 04 sau khi plan duoc duyet noi bo.
+- Khong con phase mo; chuyen sang trang thai ban giao/nop bai va chi mo lai neu user yeu cau change sau nghiem thu.

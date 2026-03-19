@@ -1,76 +1,63 @@
-# Design Guidelines
+# Hướng dẫn thiết kế giao diện
 
-## Huong thi giac
+## Định hướng thị giác
 
-- Phong cach: fintech sach, tin cay, hien dai, co chut editorial de tranh giao dien qua generic.
-- Cam xuc: minh bach, on dinh, co kiem soat.
-- Khong dung dark mode lam mac dinh, khong dung tong mau tim.
+- Phong cách: fintech sạch, tin cậy, hiện đại.
+- Cảm xúc: minh bạch, ổn định, có kiểm soát.
+- Tránh giao diện tối mặc định và tránh tông tím chung chung.
 
 ## Typography
 
 - Heading: `Libre Bodoni`
-- Body/UI: `Public Sans`
-- Ty le co chu:
-  - Hero title: `56-76px`
-  - Section title: `30-38px`
-  - Card title: `22-26px`
-  - Body: `16-18px`
-  - Meta label: `12-13px`, chu hoa, tracking rong
+- Nội dung và UI: `Public Sans`
 
-## Bang mau
+Tỷ lệ chữ:
+- Tiêu đề hero: `56-76px`
+- Tiêu đề section: `30-38px`
+- Tiêu đề card: `22-26px`
+- Nội dung thường: `16-18px`
+- Meta label: `12-13px`, viết hoa, tracking rộng
 
-- Nen chinh: `#F5F7F4`
-- Surface: `#FFFFFF` va `rgba(255,255,255,0.88)`
-- Text chinh: `#10231F`
-- Text phu: `#46615A`
-- Primary trust teal: `#0F766E`
-- Secondary finance blue: `#0F5F94`
-- Gold accent: `#B88746`
+## Bảng màu
+
+- Nền chính: `#F5F7F4`
+- Surface: `#FFFFFF` và `rgba(255,255,255,0.88)`
+- Chữ chính: `#10231F`
+- Chữ phụ: `#46615A`
+- Màu nhấn chính: `#0F766E`
+- Màu phụ: `#0F5F94`
+- Accent: `#B88746`
 - Border: `rgba(16,35,31,0.08)`
 
-## Layout
+## Thành phần giao diện chính
 
-- Hero lon o dau trang, 2 cot: thong diep + metric.
-- Grid 12 cot cho desktop, rut ve 1 cot tren mobile.
-- Card tron `22-28px`, shadow mem, background ban trong suot nhe.
-- Dung nhieu khoang trang, khong nhet bang bieu sat nhau.
+### Dashboard
+- Hiển thị số site khỏe, số report phân tán, mode transfer, bảng nhân bản.
+- Dùng card lớn, số to, nhãn nhỏ.
 
-## Thanh phan chinh cho phase sau
+### Bảng report
+- Hiển thị rõ cột và dữ liệu.
+- Có trạng thái rỗng khi chưa chọn query.
+- Màu header nhẹ, dễ đọc trên máy chiếu.
 
-### Dashboard cards
-- Hien site count, so du tong hop, giao dich lien chi nhanh, canh bao rollback.
-- So dung trong card nen lon, label nho va uppercase.
+### Form chuyển tiền
+- Tách rõ site nguồn, tài khoản nguồn, site đích, tài khoản đích, số tiền.
+- Vùng thông báo lỗi phải rõ ràng.
+- Nút CTA màu teal để người xem nhận diện nhanh.
 
-### Query table
-- Header sticky nhe neu can.
-- Mau dong hover rat nhe, khong doi layout.
-- Co empty state ro rang.
-
-### Transfer form
-- Tach 2 cot nguon/dich tren desktop, 1 cot tren mobile.
-- O so tien to, ro, co helper text va vung hien error bang `role=alert`.
-- Nut CTA mau teal, nut secondary mau blue nhat.
-
-### Log timeline
-- Hien cac trang thai `INIT`, `PREPARED`, `COMMITTED`, `ABORTED` theo chip/tag.
-- Trang thai loi dung warm red, khong dung mau qua gay gat.
-
-## Motion
-
-- Fade/slide nhe khi load card: `180-240ms`
-- Hover chi doi bong do va vi tri `-1px`, khong scale manh.
-- Ton trong `prefers-reduced-motion`
+### Log giao dịch
+- Dùng badge cho các trạng thái `INIT`, `PREPARED`, `COMMITTED`, `ABORTED`.
+- Mỗi card log cần nhìn rõ nguồn, đích và bước hiện tại.
 
 ## Accessibility
 
-- Contrast toi thieu `4.5:1`
-- Form error dung `role=alert`
-- Alt text cho image co y nghia
-- Focus state ro rang cho button, link, input
-- Khong dung mau la dau hieu duy nhat cho trang thai
+- Đảm bảo tương phản chữ đủ cao.
+- Có focus state rõ ràng cho nút, input, select.
+- Không dùng màu làm dấu hiệu duy nhất.
+- Tôn trọng `prefers-reduced-motion`.
 
-## Ghi chu implementation
+## Ghi chú thực dụng
 
-- Uu tien CSS variables de giu nhat quan.
-- Co the them chart sau, nhung phase dau chi can card, table, form, timeline.
-- Neu them icon, dung SVG dong bo, khong dung emoji.
+- Ưu tiên sự rõ ràng khi demo hơn hiệu ứng phức tạp.
+- Không thêm chart hoặc animation nặng nếu không tăng giá trị học thuật.
+- Nếu thêm icon, dùng SVG đồng bộ, không dùng emoji.
